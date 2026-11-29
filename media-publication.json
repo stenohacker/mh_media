@@ -10,7 +10,8 @@
     "hosted_tutorials/testembedsave.html",
     "hosted_tutorials/tutorial-file-player.html",
     "hosted_tutorials/tutorial-title-player.html",
-    "hosted_tutorials/testembedsave-restart.html"
+    "hosted_tutorials/testembedsave-restart.html",
+    "hosted_tutorials/white-frame-removal-test.html"
   ],
   "public_files": [
     "logocircle.png",
