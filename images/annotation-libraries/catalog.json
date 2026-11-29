@@ -1,6 +1,20 @@
 {
   "annotations": [
     {
+      "id": "rs-edition-essentials",
+      "name": "Essentials edition",
+      "asset": "images/annotation-libraries/annotations/svg/rs-edition-essentials.svg",
+      "thumbnail": "images/annotation-libraries/annotations/thumbnails/rs-edition-essentials.png?v=131b969c3973",
+      "revision": "e58889682c24"
+    },
+    {
+      "id": "rs-edition-pro",
+      "name": "Pro edition",
+      "asset": "images/annotation-libraries/annotations/svg/rs-edition-pro.svg",
+      "thumbnail": "images/annotation-libraries/annotations/thumbnails/rs-edition-pro.png?v=2090c43162a4",
+      "revision": "6ca9368055bc"
+    },
+    {
       "id": "address-book",
       "name": "Address book",
       "asset": "images/annotation-libraries/annotations/svg/address-book.svg",
