@@ -9772,8 +9772,10 @@ html body[data-mode] .tutorial-end-card .tutorial-end-website {display:block;wid
   const PLAYER_EVENTS = new Set(['ready', 'started', 'ask', 'close', 'paused', 'context', 'title-change', 'resumed', 'resume-failed', 'navigation-state']);
   const NAVIGATION_ACTIONS = new Set(['back', 'menu', 'next']);
   const navigationState = state => {
-    const { back, menu, next, finish } = state ?? {};
-    return [back, menu, next, finish].every(value => typeof value === 'boolean') ? { back, menu, next, finish } : null;
+    const { back, menu, next, finish, aspectRatio } = state ?? {};
+    if (![back, menu, next, finish].every(value => typeof value === 'boolean')) return null;
+    return { back, menu, next, finish,
+      ...(Number.isFinite(aspectRatio) && aspectRatio >= 0.5 && aspectRatio <= 4 ? { aspectRatio } : {}) };
   };
   const canNavigate = (state, action) => NAVIGATION_ACTIONS.has(action) && Boolean(state?.[action] || (action === 'next' && state?.finish));
   const READING_TIERS = new Set(['web', 'midsize', 'mobile']);
@@ -14074,21 +14076,29 @@ function beginSilverAudioSeek(event) {
     }
 
 /* WEBSITE EMBEDDED FIT START */
+    function embeddedPresentationBounds() {
+      const bounds=playerViewportBounds();
+      if (document.body.dataset.tutorialNavigation === "host") bounds.bottom=slideSceneHeight();
+      return bounds;
+    }
+
     // Only the surrounding layout changes. Use one uniform scale for the
     // authored scene (including its existing video/scroll controls).
     function fitWebsiteEmbeddedPlayer({shell,stage}) {
       const body=shell.querySelector('.tutorial-body');
       const wrap=stage.parentElement;
       if(!body||!wrap)return;
+      if(fitWebsiteEmbeddedPlayer.observedBody!==body){
+        fitWebsiteEmbeddedPlayer.observer?.disconnect();
+        fitWebsiteEmbeddedPlayer.observer=new ResizeObserver(scheduleTutorialFrameFit);
+        fitWebsiteEmbeddedPlayer.observer.observe(body);
+        fitWebsiteEmbeddedPlayer.observedBody=body;
+      }
       const width=body.clientWidth,height=body.clientHeight;
       if(!(width>0&&height>0))return; // A host may temporarily hide the same iframe.
-      const bounds=playerViewportBounds();
+      const bounds=embeddedPresentationBounds();
       const sceneWidth=bounds.right-bounds.left,sceneHeight=bounds.bottom-bounds.top;
-      // The default export fits a 4:3 presentation area inside the host.
-      // Use the same uniform scale for the slide and its existing annotations.
-      const presentationWidth=document.body.dataset.tutorialNavigation==="host"
-        ? Math.min(width,height*4/3) : width;
-      const scale=Math.min(presentationWidth/sceneWidth,height/sceneHeight);
+      const scale=Math.min(width/sceneWidth,height/sceneHeight);
       const left=(width-sceneWidth*scale)/2-bounds.left*scale;
       const top=(height-sceneHeight*scale)/2-bounds.top*scale;
       shell.style.setProperty('--tutorial-scene-height',`${slideSceneHeight()}px`);
@@ -16049,13 +16059,15 @@ function beginSilverAudioSeek(event) {
     }
 
     function tutorialNavigationState() {
+      const bounds = embeddedPresentationBounds();
+      const aspectRatio = (bounds.right - bounds.left) / (bounds.bottom - bounds.top);
       if (!tutorialViewerOpen || state.ui.contentsOpen || state.ui.videoModalId || tutorialEndOpen) {
-        return {back:false, menu:false, next:false, finish:false};
+        return {back:false, menu:false, next:false, finish:false, aspectRatio};
       }
       const slide = currentSlide();
       const needsScroll = slide.mappedScrollPage && !slide.hotspots.length && !completedMappedScrollPages.has(slide.id);
       const finish = atEnd() && !needsScroll;
-      return {back:!atBeginning(), menu:true, next:!finish, finish};
+      return {back:!atBeginning(), menu:true, next:!finish, finish, aspectRatio};
     }
 
     function navigateTutorial(action) {
