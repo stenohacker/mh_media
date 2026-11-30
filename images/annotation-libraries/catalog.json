@@ -1,18 +1,39 @@
 {
   "annotations": [
     {
-      "id": "rs-edition-essentials",
-      "name": "Essentials edition",
-      "asset": "images/annotation-libraries/annotations/svg/rs-edition-essentials.svg",
-      "thumbnail": "images/annotation-libraries/annotations/thumbnails/rs-edition-essentials.png?v=131b969c3973",
-      "revision": "e58889682c24"
+      "id": "rsessentialslogo",
+      "name": "Essentials logo",
+      "asset": "images/annotation-libraries/annotations/svg/rsessentialslogo.svg",
+      "thumbnail": "images/annotation-libraries/annotations/svg/rsessentialslogo.svg?v=60eeb5f04a8a",
+      "revision": "60eeb5f04a8a"
     },
     {
-      "id": "rs-edition-pro",
-      "name": "Pro edition",
-      "asset": "images/annotation-libraries/annotations/svg/rs-edition-pro.svg",
-      "thumbnail": "images/annotation-libraries/annotations/thumbnails/rs-edition-pro.png?v=2090c43162a4",
-      "revision": "6ca9368055bc"
+      "id": "rsproreporterlogo",
+      "name": "Pro Reporter logo",
+      "asset": "images/annotation-libraries/annotations/svg/rsproreporterlogo.svg",
+      "thumbnail": "images/annotation-libraries/annotations/svg/rsproreporterlogo.svg?v=b80de5bb9075",
+      "revision": "b80de5bb9075"
+    },
+    {
+      "id": "rsproscopistlogo",
+      "name": "Pro Scopist logo",
+      "asset": "images/annotation-libraries/annotations/svg/rsproscopistlogo.svg",
+      "thumbnail": "images/annotation-libraries/annotations/svg/rsproscopistlogo.svg?v=7225a5d2153e",
+      "revision": "7225a5d2153e"
+    },
+    {
+      "id": "rsheaderlogowithreportersidekick",
+      "name": "Reporter Sidekick header logo",
+      "asset": "images/annotation-libraries/annotations/svg/rsheaderlogowithreportersidekick.svg",
+      "thumbnail": "images/annotation-libraries/annotations/svg/rsheaderlogowithreportersidekick.svg?v=7bcc6e865f0e",
+      "revision": "7bcc6e865f0e"
+    },
+    {
+      "id": "rslettersonlylogo",
+      "name": "RS Letters logo",
+      "asset": "images/annotation-libraries/annotations/svg/rslettersonlylogo.svg",
+      "thumbnail": "images/annotation-libraries/annotations/svg/rslettersonlylogo.svg?v=9a5e15efd047",
+      "revision": "9a5e15efd047"
     },
     {
       "id": "address-book",
